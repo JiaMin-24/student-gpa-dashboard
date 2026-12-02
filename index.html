@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polytechnic GPA Tracker</title>
+<link rel="stylesheet" href="./styles.css">
+<header><div><span class="mark" aria-hidden="true">P</span>Polytechnic GPA Tracker</div></header>
+<main>
+<section class="intro" aria-labelledby="page-title">
+  <div class="hero-copy">
+    <h1 id="page-title">GPA tracker for all polytechnics</h1>
+    <p>Record your GPA, build better study habits, and stay competitive alongside students across polytechnics. Set a goal and track the progress you make each term.</p>
+  </div>
+  <div class="cat-card">
+    <p id="cat-message" role="status" aria-live="polite">“Small steps still move you forward.”</p>
+    <button type="button" id="cheer" aria-label="Get encouragement from the study cat" aria-describedby="cat-message">
+      <span aria-hidden="true">🐱</span><span>Tap for a pep talk</span>
+    </button>
+  </div>
+</section>
+<section class="card auth" id="account" aria-labelledby="account-title">
+<h2 id="account-title">Sign in</h2>
+<form id="account-form">
+<label for="username">Username</label>
+<input id="username" autocomplete="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" aria-describedby="username-help">
+<p class="note" id="username-help" hidden>Use 3–30 letters, numbers, or underscores.</p>
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128" aria-describedby="password-help">
+<p class="note" id="password-help" hidden>Use 12–128 characters.</p>
+<div class="actions"><button id="account-submit">Sign in</button><button class="secondary" type="button" id="account-toggle">Create an account</button></div>
+<p class="status" id="account-status" role="status"></p>
+</form>
+</section>
+<div id="dashboard" hidden>
+<div class="account-line"><p id="signed-in"></p><button class="secondary" type="button" id="logout">Sign out</button></div>
+<div class="top">
+<section class="card formcard" aria-labelledby="form-heading">
+<h2 id="form-heading" tabindex="-1">Submit your GPA</h2>
+<p class="hint">Your submissions are saved to your account.</p>
+<p id="term-complete" class="note" hidden>All six semesters are saved. You can still edit your entries below.</p>
+<form id="form">
+<p class="term-caption" id="current-term"></p>
+<div id="term-type-field" hidden>
+<label for="term-type">GPA type</label>
+<select id="term-type"><option value="academic">Academic</option><option value="internship">Internship</option></select>
+</div>
+<label for="gpa" id="gpa-label">GPA</label>
+<input id="gpa" type="number" required min="0" max="4" step="0.01" inputmode="decimal" placeholder="e.g. 3.45">
+<div class="actions"><button id="save">Save GPA</button><button type="button" class="secondary" id="cancel-edit" hidden>Cancel edit</button></div>
+</form>
+<p class="status" id="status" role="status"></p>
+<section class="entry-history" id="entry-history" aria-labelledby="entry-heading" hidden>
+<h2 id="entry-heading">Saved semester GPAs</h2>
+<ul id="entries"></ul>
+</section>
+<details id="import-panel"><summary>Link previous GPA submissions</summary>
+<form id="import-form">
+<label for="code">Previous student code</label>
+<input id="code" required minlength="8" maxlength="64" autocomplete="off" spellcheck="false">
+<div class="actions"><button id="import">Link submissions</button></div>
+<p class="status" id="import-status" role="status"></p>
+</form>
+</details>
+</section>
+<div>
+<section class="stats" aria-label="GPA summary">
+<div class="card stat personal"><span>Your average GPA</span><strong id="personal">—</strong><p class="note" id="personal-count">Your saved submissions appear here</p></div>
+<div class="card stat"><span>Overall average GPA</span><strong id="mean">—</strong><p class="note">Each student counts once</p></div>
+<div class="card stat"><span>Students</span><strong id="students">—</strong></div>
+<div class="card stat"><span>Submissions</span><strong id="submissions">—</strong></div>
+</section>
+<section class="charts" aria-label="GPA charts">
+<article class="card"><h2>GPA distribution</h2><p class="hint">Share of students in each range</p><div class="pie" id="pie" aria-hidden="true"></div><ul id="legend" class="legend"></ul></article>
+<article class="card"><h2>Students by GPA range</h2><p class="hint">Based on each student’s average</p><div id="bars" class="bars" role="list"></div></article>
+<article class="card line"><h2>Average GPA change over time</h2><p class="hint">Overall average after each submission, using the latest corrected GPAs</p><div id="trend"></div></article>
+</section>
+</div>
+</div>
+</div>
+</main>
+<script src="./app.js"></script>
+</html>
+

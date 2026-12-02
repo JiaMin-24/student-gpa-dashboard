@@ -1,0 +1,1 @@
+Extract the ZIP. Install Node.js 24 or later and run node local.mjs from the extracted folder. On Windows you can double-click Start Dashboard.cmd instead. Open http://127.0.0.1:8787 in your browser. This copy starts with a fresh local database.
